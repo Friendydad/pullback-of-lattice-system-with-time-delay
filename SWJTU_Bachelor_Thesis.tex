@@ -1,0 +1,143 @@
+%%% ======================= 导言 ======================= %%%
+\documentclass[
+  autoindent=true,
+  fontset=none,
+  linespread=1.5,
+  UTF8,
+  openany,
+  twoside,
+  zihao=-4
+]{ctexbook}
+\usepackage[major=应用物理学]{style/swjtu}
+\usepackage{amsmath}    % 基础数学
+\usepackage{amssymb}    % 数学符号
+\usepackage{amsfonts}   % 数学字体
+\usepackage{mathtools}  % amsmath增强
+\usepackage{bm}         % 粗体数学符号（向量矩阵）
+\usepackage{upgreek}
+\usepackage{amsthm}  % 定理环境支持
+
+% 编号定理环境（按章节编号）
+\theoremstyle{definition}  % 定义样式（ upright font ）
+\newtheorem{theorem}{定理}[chapter]
+\newtheorem{lemma}{引理}[chapter]
+\newtheorem{corollary}{推论}[chapter]
+\newtheorem{proposition}{命题}[chapter]
+\newtheorem{definition}{定义}[chapter]
+\newtheorem{example}{例}[chapter]
+\newtheorem{remark}{注}[chapter]
+\newtheorem{assumption}{假设}[chapter]
+
+
+% 自定义方程环境
+\newcommand{\beq}{\begin{equation}}
+\newcommand{\eeq}{\end{equation}}
+\newcommand{\inner}[2]{\left(#1,#2\right)}
+\begin{document}
+%%% ======================= 前置 ======================= %%%
+%%% ----------------------- 扉页 ----------------------- %%%
+\swjtuTitlePage[
+  ctitle=带有时滞的非自治格点系统的拉回吸引子,
+  etitle=Pullback Attractors for Non-autonomous Lattice Systems with Time Delay,
+  grade=2022级,
+  id=2022113705,
+  name=陈思宇,
+  major=数学与应用数学,
+  advisor=黎定仕,
+  year=二〇二六,
+  month=五
+]
+
+%%% ------------------- 学术诚信声明 ------------------- %%%
+\swjtuIntegrityDeclaration[
+  signature=,
+  year=,
+  month=,
+  day=
+]
+
+%%% ------------------- 版权使用授权 ------------------- %%%
+\swjtuCopyrightAuthorization[
+  confidentialityPeriod=0,
+  authorSignature=,
+  advisorSignature=,
+  authorYear=,
+  authorMonth=,
+  authorDay=,
+  advisorYear=,
+  advisorMonth=,
+  advisorDay=
+]
+
+%%% =================== 任务书和摘要 =================== %%%
+%%% ---------------------- 任务书 ---------------------- %%%
+\swjtuTask[
+  class=数学2022-01班,
+  name=陈思宇,
+  id=2022113705,
+  issueYear=2025,
+  issueMonth=12,
+  issueDay=5,
+  dueYear=2026,
+  dueMonth=5,
+  dueDay=15,
+  title=带有时滞的非自治格点系统的拉回吸引子,
+  purpose=时滞现象广泛存在于神经网络，生物系统及物理过程中，它会导致系统产生复杂的动力学行为。非自治格点系统的长时间行为通常由拉回吸引子刻画。本课题旨在研究带有时滞的非自治格点系统的拉回吸引子存在性及上半连续性。通过该研究，一方面可以深化对时滞效应下无穷维动力系统渐近行为的理论认识，另一方面可为神经科学中短时记忆、信号延迟传输等实际问题提供数学支撑。,
+  tasks=查阅并综述格点系统，非自治动力系统及时滞微分方程的相关文献，了解拉回吸引子的基本理论; 建立带有时滞的非自治FitzHugh Nagumo格点系统的数学模型；在适当的假设下，证明系统解的全局存在性；用动力系统理论证明解过程的拉回渐近紧性；严格证明拉回吸引子的存在性， 并进一步研究当时滞趋于零时，带时滞系统的拉回吸引子对退化系统拉回吸引子的上半连续性；按照学校要求完成毕业论文的撰写、排版及答辩准备工作。,
+  requirement=知识结构：综合运用数学专业核心课程知识，建立并分析无穷维非自治时滞格点系统，强化了理论深度与交叉应用能力。能力结构：通过文献调研，模型构建，能量估计，上半连续性证明及论文撰写，培养了独立科研能力、数学推理能力和学术论文写作能力。素质结构：面对时滞项带来的相空间扩张与紧性困难，学生需具备严谨求实的科学态度、创新思维和坚持不懈的钻研精神。综上，本设计能够较好地达成数学与应用数学专业毕业要求。,
+  weeks=17,
+  partOne=文献调研，建立带有时滞的非自治格点系统模型，定义相空间。,
+  partOneWeeks=1-2,
+  partTwo=证明解的全局存在性，先验估计。,
+  partTwoWeeks=3-5,
+  partThree=完成一致估计，构造有界拉回吸收集，拉回渐近紧性证明。,
+  partThreeWeeks=6-8,
+  partFour=证明拉回吸引子的存在唯一性。,
+  partFourWeeks=9-12,
+  partFive=完成上半连续性的证明。,
+  partFiveWeeks=13-15,
+  partReview=在老师指导下，完成论文书写，格式修改，准备答辩材料。,
+  partReviewWeeks=16-17,
+  remark=无,
+  advisorSignature=,
+  advisorYear=,
+  advisorMonth=,
+  advisorDay=
+]
+
+%%% --------------------- 中文摘要 --------------------- %%%
+\swjtuAbstractCN[
+  abstract={
+      本文研究一类带时滞的非自治FitzHugh-Nagumo格点系统的长时间动力学行为. 针对现有工作多集中于自治或随机情形、对确定性非自治时滞系统拉回吸引子研究相对薄弱的现状, 本文在原有模型下同时引入时滞效应与依赖于时间的非自治外力, 构建了以连续函数空间与平方可和序列空间的乘积为相空间的无穷维非自治动力系统. 在适当的耗散性, Lipschitz连续性及函数假设下, 首先证明了系统解的全局存在唯一性与一致有界性, 进而构造出拉回吸收集; 利用截断函数与尾部估计技术克服了时滞效应带来的紧性困难, 结合Arzelà-Ascoli定理与乘积空间相对紧性判据, 严格证明解过程的拉回渐近紧性, 最终得到该系统存在唯一的拉回吸引子, 并证明了当时滞趋于零时, 带时滞系统的拉回吸引子对于退化系统的拉回吸引子的上半连续性. 
+    }, 
+  keywords=非自治动力系统; 格点系统; 时滞效应; 拉回吸引子
+]
+
+%%% --------------------- 英文摘要 --------------------- %%%
+\swjtuAbstractEN[
+  abstract={The long-term dynamical behavior of a particular type of non-autonomous FitzHugh-Nagumo lattice systems with time delay is explored in this thesis. Considering the present circumstance where most of the available literature concentrates on autonomous or stochastic systems and there is not much study on the pullback attractor of deterministic non-autonomous delay systems, then this thesis, based on the original model, introduces both the time delay effect as well as the time-dependent non-autonomous external forces and comes up with an infinite dimensional non-autonomous dynamical system with the product space of the continuous function space and square summable sequence space as the space of phases.  In the presence of suitable dissipativity, Lipschitz continuity and function conditions, the global existence and uniqueness of the solution to the system and uniform boundedness are first established and then the pullback absorbing set is constructed; the compactness problem created by the time delay effect is solved through the use of truncation functions and tail estimation methods. With the help of the Arzelà-Ascoli theorem and the relative compactness condition of the product space, the strict pullback asymptotic compactness of the solution process is strictly demonstrated and finally, it is proven that the system has a unique pullback attractor and that the pullback attractor of the system with time delay is upper semicontinuous with the pullback attractor of the degenerate system as the time delay goes to zero. },
+  keywords=Non-autonomous Dynamical System; Lattice Dynamical System; Delay Effect; Pullback Attractor
+]
+
+%%% ======================= 目录 ======================= %%%
+\swjtuTableOfContents
+
+%%% ======================= 正文 ======================= %%%
+\include{chapters/introduction}
+\include{chapters/chapter1}
+
+%%% ===================== 结致参附 ===================== %%%
+%%% ----------------------- 结论 ----------------------- %%%
+\include{chapters/conclusion}
+
+%%% ----------------------- 致谢 ----------------------- %%%
+\include{chapters/acknowledgments}
+
+%%% --------------------- 参考文献 --------------------- %%%
+\swjtuBibliography{参考文献}
+
+%%% ----------------------- 附录 ----------------------- %%%
+%%%\include{appendix/appendix1}%%%
+ %%%\include{appendix/appendix2}%%%
+
+\end{document}
